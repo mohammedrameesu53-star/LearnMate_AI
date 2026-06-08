@@ -245,10 +245,10 @@ class VerifyLoginOTPView(APIView):
         return Response(
             {
                 "message": "Login successful",
-
                 "access": str(refresh.access_token),
-
-                "refresh": str(refresh)
+                "refresh": str(refresh),
+                "email": user.email,
+                "role": user.role
             },
             status=status.HTTP_200_OK
         )        
