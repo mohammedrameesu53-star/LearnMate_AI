@@ -32,6 +32,9 @@ class RegisterSerializer(serializers.ModelSerializer):
         return user
     
     
+    
+#   Email Varification (Brevo)-registration
+    
 class SendOTPSerializer(serializers.Serializer):
 
     email = serializers.EmailField()
@@ -42,4 +45,48 @@ class VerifyOTPSerializer(serializers.Serializer):
 
     otp = serializers.CharField(
         max_length=6
+    )    
+    
+    
+    
+#  MFA (Multi-factor authentication)    
+
+class LoginSerializer(serializers.Serializer):
+
+    email = serializers.EmailField()
+
+    password = serializers.CharField()    
+    
+class VerifyLoginOTPSerializer(serializers.Serializer):
+
+    email = serializers.EmailField()
+
+    otp = serializers.CharField(
+        max_length=6
+    )    
+
+
+
+# Reset Password
+
+class ForgotPasswordSerializer(
+    serializers.Serializer
+):
+
+    email = serializers.EmailField()
+    
+    
+class ResetPasswordSerializer(
+    serializers.Serializer
+):
+
+    email = serializers.EmailField()
+
+    otp = serializers.CharField(
+        max_length=6
+    )
+
+    new_password = serializers.CharField(
+        min_length=8,
+        write_only=True
     )    

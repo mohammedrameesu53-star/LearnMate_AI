@@ -52,6 +52,13 @@ class User(AbstractUser):
     
     
 class OTP(models.Model):
+    
+    OTP_TYPES = (
+        ('email_verification', 'Email Verification'),
+        ('login', 'Login'),
+        ('password_reset', 'Password Reset'),
+    )
+    
     user = models.ForeignKey(
         User,
         on_delete=models.CASCADE
@@ -67,6 +74,12 @@ class OTP(models.Model):
 
     is_used = models.BooleanField(
         default=False
+    )
+    
+    otp_type = models.CharField(
+        max_length=30,
+        choices=OTP_TYPES,
+        default='email_verification'
     )
 
     def __str__(self):
