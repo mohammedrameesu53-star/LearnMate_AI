@@ -180,7 +180,6 @@ export default function Register() {
                 >
                   <option value="student" className="bg-[#0f172a] text-white">Student</option>
                   <option value="mentor" className="bg-[#0f172a] text-white">Mentor</option>
-                  <option value="admin" className="bg-[#0f172a] text-white">Administrator</option>
                 </select>
                 <div className="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none text-slate-500">
                   ▼
