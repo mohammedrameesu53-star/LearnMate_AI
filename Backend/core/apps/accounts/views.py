@@ -11,6 +11,7 @@ from rest_framework_simplejwt.tokens import RefreshToken
 from .permissions import (IsAdmin,IsMentor,IsStudent)
 
 
+
 class RegisterView(APIView):
     def post(self,request):
         serializer = RegisterSerializer(data = request.data)
